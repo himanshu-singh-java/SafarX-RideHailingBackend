@@ -467,7 +467,7 @@ public class RideEngine {
     }
 
     @Transactional
-    public Rides completeRideByVehicleId(int vehicleId){
+    public Rides completeRideByVehicleId(int vehicleId) {
 
         List<Rides> activeRides = rideRepository.findActiveRidesByVehicleId(vehicleId);
         if (activeRides.isEmpty()) {
@@ -483,7 +483,7 @@ public class RideEngine {
         activeRide.setEndTime(LocalDateTime.now());
 
         Vehicles vehicles = activeRide.getVehicle();
-        if(vehicles != null && vehicles.getDriver() != null){
+        if (vehicles != null && vehicles.getDriver() != null) {
             Driver driver = vehicles.getDriver();
             driver.setDriverStatus(VehicleStatus.AVAILABLE);
             driver.setCurrentLat(activeRide.getDropLat());

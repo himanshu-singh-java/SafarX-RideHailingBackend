@@ -25,10 +25,10 @@ public class VehicleRestController {
     @GetMapping("/status/{type}")
     public ResponseEntity<List<VehicleResponse>> getVehicleByType(@PathVariable String type){
         List<Vehicles> vehicles = switch (type.toUpperCase()){
-            case "BIKE" -> vehicleRepository.findAllBikes();
-            case "CAR" -> vehicleRepository.findAllCars();
-            case "AUTO" -> vehicleRepository.findAllAutos();
-            default -> new ArrayList<>();
+                                case "BIKE" -> vehicleRepository.findAllBikes();
+                                case "CAR" -> vehicleRepository.findAllCars();
+                                case "AUTO" -> vehicleRepository.findAllAutos();
+                                default -> new ArrayList<>();
         };
 
         if(vehicles == null || vehicles.isEmpty()){

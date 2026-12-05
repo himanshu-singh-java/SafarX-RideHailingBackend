@@ -30,7 +30,7 @@ public class Auto extends Vehicles{
     @Override
     public double calculateFare(double distanceKm){
         double baseFare = 50;
-        double ratePerKm = 15;
+        double ratePerKm = 10;
 
         return baseFare + (distanceKm * ratePerKm);
     }

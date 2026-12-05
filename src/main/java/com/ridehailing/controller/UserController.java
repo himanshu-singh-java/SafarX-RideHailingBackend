@@ -55,7 +55,6 @@ public class UserController {
         Users user = new Users();
         user.setEmail(loginRequest.getEmail());
         user.setPassword(loginRequest.getPassword());
-
         String token = userService.verify(user);
         return ResponseEntity.ok(token);
     }

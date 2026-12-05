@@ -1,10 +1,10 @@
 package com.ridehailing.controller;
-
 import com.ridehailing.dto.DriverLocationUpdateRequest;
 import com.ridehailing.dto.DriverOnboardingRequest;
 import com.ridehailing.dto.VehicleRegistrationRequest;
 import com.ridehailing.exception.UnauthorizedException;
 import com.ridehailing.model.Driver;
+import com.ridehailing.model.Role;
 import com.ridehailing.model.VehicleStatus;
 import com.ridehailing.model.Vehicles;
 import com.ridehailing.service.DriverService;
@@ -15,7 +15,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
-
 import java.security.Principal;
 import java.util.Map;
 
@@ -45,12 +44,13 @@ public class DriverController {
         }
 
         Driver driver = driverService.onBoardDriver(request);
-        String token = jwtService.generateToken(request.getEmail(), "ROLE_DRIVER");
+        String role = Role.ROLE_DRIVER.name();
+        String token = jwtService.generateToken(request.getEmail(), role);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
                 "message", "Driver & Vehicle Onboarded Successfully!",
                 "token", token,
-                "role", "ROLE_DRIVER",
+                "role", role,
                 "email", request.getEmail(),
                 "driverId", driver.getDriverId()
         ));
@@ -89,18 +89,13 @@ public class DriverController {
         if (principal == null) {
             throw new UnauthorizedException("Unauthorized");
         }
+
         if (request == null || request.getLatitude() == null || request.getLongitude() == null) {
             throw new IllegalArgumentException("Latitude and longitude are required.");
         }
+
         double lat = request.getLatitude();
         double lng = request.getLongitude();
-        if (Double.isNaN(lat) || Double.isInfinite(lat) || Double.isNaN(lng) || Double.isInfinite(lng)
-                || lat < -90.0 || lat > 90.0 || lng < -180.0 || lng > 180.0) {
-            throw new IllegalArgumentException("Invalid coordinates: Latitude must be between -90 and 90, and longitude between -180 and 180.");
-        }
-        if (Math.abs(lat) < 1e-6 && Math.abs(lng) < 1e-6) {
-            throw new IllegalArgumentException("Coordinates (0.0, 0.0) are invalid.");
-        }
 
         driverService.updateDriverLocation(principal.getName(), lat, lng);
 

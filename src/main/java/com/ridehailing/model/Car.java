@@ -39,7 +39,7 @@ public class Car extends Vehicles{
         double perKmRate = 12.0;
 
         if(this.carCategory != null && this.carCategory.equalsIgnoreCase("SUV")){
-            perKmRate = 18.0;
+            perKmRate = 16.0;
             baseFare = 100.0;
         }
         return baseFare + (distanceKm * perKmRate);
